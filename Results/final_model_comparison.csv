@@ -1,0 +1,5 @@
+Method,Total_Observations,Anomalies,Normal,Anomaly_Percentage
+Z-Score,17086,1010,16076,5.91
+IQR,17086,3093,13993,18.1
+Isolation Forest,17086,855,16231,5.0
+LOF,17086,855,16231,5.0

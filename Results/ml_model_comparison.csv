@@ -1,0 +1,3 @@
+Method,Anomalies,Normal,Anomaly_Percentage
+Isolation Forest,855,16231,5.0
+Local Outlier Factor,855,16231,5.0

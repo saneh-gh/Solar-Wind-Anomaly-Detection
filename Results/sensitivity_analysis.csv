@@ -1,0 +1,11 @@
+Method,Contamination,Anomaly_Count,Agreement_with_5pct
+Isolation Forest,0.01,171,0.2
+LOF,0.01,171,0.2
+Isolation Forest,0.03,513,0.6
+LOF,0.03,513,0.6
+Isolation Forest,0.05,855,1.0
+LOF,0.05,855,1.0
+Isolation Forest,0.07,1196,0.7148829431438127
+LOF,0.07,1196,0.7148829431438127
+Isolation Forest,0.1,1709,0.5002925687536571
+LOF,0.1,1709,0.5002925687536571

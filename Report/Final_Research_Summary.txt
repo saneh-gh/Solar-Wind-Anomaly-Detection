@@ -1,0 +1,266 @@
+
+DETECTION OF UNUSUAL VARIATIONS IN SOLAR WIND
+CONDITIONS USING STATISTICAL AND MACHINE
+LEARNING TECHNIQUES
+
+ABSTRACT
+
+This study investigates unusual variations in solar
+wind conditions using NASA OMNI hourly observations
+from 2023 to 2024.
+
+Five solar wind parameters were analyzed using
+Z-Score, Interquartile Range, Isolation Forest,
+and Local Outlier Factor.
+
+The cleaned dataset contained 17086
+hourly observations.
+
+The consensus approach identified 1324
+anomalous observations (7.75%)
+and 298 continuous candidate intervals.
+
+External validation against the Richardson and Cane
+ICME catalogue showed that Consensus
+achieved the highest ICME-hour F1 score of
+0.3019.
+
+These findings support the use of complementary
+anomaly detection techniques in solar wind research.
+
+1. INTRODUCTION
+
+Solar wind is a continuous flow of charged particles
+originating from the Sun. Variations in solar wind
+velocity, density, temperature, and magnetic field
+can influence Earth's magnetosphere.
+
+Detecting unusual solar wind conditions is important
+for understanding space weather disturbances.
+
+2. RESEARCH OBJECTIVES
+
+- Analyze historical solar wind observations.
+- Detect anomalies using statistical techniques.
+- Implement unsupervised machine learning models.
+- Compare anomaly detection methods.
+- Construct a continuous anomaly event catalogue.
+- Investigate geomagnetic activity using Dst.
+- Compare detected anomalies with documented ICMEs.
+- Develop an interactive research dashboard.
+
+3. DATASET
+
+Source: NASA OMNI hourly solar wind observations.
+Period: 2023-2024.
+
+Start: 2023-01-01 00:00:00+00:00
+End: 2024-12-31 23:00:00+00:00
+
+Raw observations: 17544
+Cleaned observations: 17086
+Removed observations: 458
+
+Input parameters:
+
+Velocity (km/s)
+Proton Density (particles/cm3)
+Proton Temperature (K)
+Magnetic Field Strength (nT)
+Bz GSM (nT)
+
+Dst was reserved for geomagnetic analysis.
+
+4. METHODOLOGY
+
+Data preprocessing included missing-value removal,
+fill-value handling, timestamp sorting, and
+duplicate removal.
+
+Exploratory data analysis included time-series
+visualization, distributions, boxplots,
+correlation analysis, and monthly statistics.
+
+Statistical methods:
+
+Z-Score threshold: 3
+IQR multiplier: 1.5
+
+Machine learning methods:
+
+Isolation Forest: 200 estimators
+LOF: 20 neighbors
+Contamination: 5%
+Feature scaling: RobustScaler
+
+Consensus anomalies were defined as observations
+identified by at least two detection methods.
+
+5. MODEL COMPARISON
+
+          Method  Total_Observations  Anomalies  Normal  Anomaly_Percentage
+         Z-Score               17086       1010   16076                5.91
+             IQR               17086       3093   13993               18.10
+Isolation Forest               17086        855   16231                5.00
+             LOF               17086        855   16231                5.00
+
+6. MODEL AGREEMENT
+
+                  Z-Score    IQR  Isolation Forest    LOF
+Z-Score             1.000  0.327             0.586  0.171
+IQR                 0.327  1.000             0.276  0.127
+Isolation Forest    0.586  0.276             1.000  0.188
+LOF                 0.171  0.127             0.188  1.000
+
+7. DST-BASED ASSOCIATION
+
+          Method  Proxy_Precision  Proxy_Recall  Proxy_F1  Mean_Dst_Anomaly  Mean_Dst_Normal
+         Z-Score           0.3485        0.3596    0.3539          -43.4980         -10.3370
+             IQR           0.2072        0.6547    0.3148          -26.8442          -9.0818
+Isolation Forest           0.3848        0.3361    0.3588          -47.2187         -10.4577
+             LOF           0.2655        0.2319    0.2475          -36.4082         -11.0272
+       Consensus           0.3308        0.4474    0.3804          -39.6609          -9.9987
+
+Dst <= -50 nT was used as a geomagnetic storm proxy.
+These metrics represent physical association rather
+than definitive anomaly detection accuracy.
+
+8. SENSITIVITY ANALYSIS
+
+          Method  Contamination  Anomaly_Count  Agreement_with_5pct
+Isolation Forest           0.01            171               0.2000
+             LOF           0.01            171               0.2000
+Isolation Forest           0.03            513               0.6000
+             LOF           0.03            513               0.6000
+Isolation Forest           0.05            855               1.0000
+             LOF           0.05            855               1.0000
+Isolation Forest           0.07           1196               0.7149
+             LOF           0.07           1196               0.7149
+Isolation Forest           0.10           1709               0.5003
+             LOF           0.10           1709               0.5003
+
+9. ANOMALY EVENT CATALOGUE
+
+Total consensus anomalies: 1324
+Anomaly percentage: 7.75%
+Total candidate intervals: 298
+
+Longest interval:
+68 hours
+
+Potentially geoeffective intervals:
+92
+
+Candidate intervals overlapping documented ICMEs:
+60
+
+10. PRELIMINARY PHYSICAL INTERPRETATION
+
+              Possible_Event_Type  Count
+             Unclassified Anomaly    242
+   Possible ICME-like Disturbance     21
+  Possible Shock-like Compression     19
+       Possible High-Speed Stream     12
+Possible SIR/CIR-like Compression      4
+
+These classifications are heuristic interpretations
+and are not independently confirmed event types.
+
+11. EXTERNAL ICME VALIDATION
+
+          Method  ICME_Hour_Precision  ICME_Hour_Recall  ICME_Hour_F1  Covered_ICME_Events  Detected_ICME_Events  Event_Detection_Rate
+         Z-Score               0.3436            0.2181        0.2668                   54                    31                0.5741
+             IQR               0.2224            0.4324        0.2938                   54                    45                0.8333
+Isolation Forest               0.3930            0.2112        0.2747                   54                    29                0.5370
+             LOF               0.2725            0.1464        0.1905                   54                    41                0.7593
+       Consensus               0.3323            0.2766        0.3019                   54                    39                0.7222
+
+Highest ICME-hour F1 method:
+Consensus
+
+Highest ICME-hour F1:
+0.3019
+
+12. MAY 2024 CASE STUDY
+
+Maximum velocity:
+1006.00 km/s
+
+Maximum density:
+48.10 particles/cm3
+
+Maximum magnetic field:
+68.90 nT
+
+Minimum Bz:
+-35.30 nT
+
+Minimum Dst:
+-406.00 nT
+
+Consensus anomalous hours:
+68
+
+13. CONCLUSION
+
+Statistical and machine learning techniques were
+successfully applied to historical solar wind data.
+
+The Consensus approach achieved the
+highest ICME-hour F1 score among the evaluated
+methods.
+
+Combining complementary detection methods provides
+a useful approach for identifying candidate
+solar wind disturbances.
+
+However, the results do not establish universal
+anomaly detection accuracy or operational
+forecasting performance.
+
+14. LIMITATIONS
+
+- Limited temporal resolution.
+- Missing observations.
+- Dependence on selected thresholds.
+- Lack of comprehensive anomaly ground truth.
+- Preliminary physical event classifications.
+- No independent temporal holdout evaluation.
+- Independent HSS, SIR/CIR and shock validation
+  remains incomplete.
+
+15. FUTURE SCOPE
+
+- Higher-resolution spacecraft data.
+- Independent temporal validation.
+- Additional physical event catalogues.
+- Deep learning-based anomaly detection.
+- Real-time space weather monitoring.
+
+16. REFERENCES
+
+NASA OMNIWeb:
+https://omniweb.gsfc.nasa.gov/
+
+HelioCloud:
+https://heliocloud.org/
+
+Richardson and Cane ICME Catalogue:
+https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.htm
+
+World Data Center for Geomagnetism, Kyoto:
+https://wdc.kugi.kyoto-u.ac.jp/
+
+Liu, Ting and Zhou (2008).
+Isolation Forest.
+IEEE International Conference on Data Mining.
+
+Breunig et al. (2000).
+LOF: Identifying Density-Based Local Outliers.
+ACM SIGMOD.
+
+Scikit-learn:
+https://scikit-learn.org/
+
+Plotly:
+https://plotly.com/python/
